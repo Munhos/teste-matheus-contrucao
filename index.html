@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConstrutorMax — Materiais de Construção</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      color: #1a1a1a;
+    }
+
+    /* NAV */
+    nav {
+      background: #1a1a1a;
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #f59e0b;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+    }
+
+    nav ul a {
+      color: #d1d5db;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: #f59e0b; }
+
+    .btn-nav {
+      background: #f59e0b;
+      color: #1a1a1a !important;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .btn-nav:hover { background: #d97706; color: #fff !important; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1a1a1a 0%, #374151 100%);
+      color: #fff;
+      padding: 100px 40px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span { color: #f59e0b; }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #9ca3af;
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+
+    .btn-primary {
+      background: #f59e0b;
+      color: #1a1a1a;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: #d97706; }
+
+    /* CATEGORIAS */
+    .categories {
+      padding: 72px 40px;
+      background: #f9fafb;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: #6b7280;
+      margin-bottom: 44px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(0,0,0,.12);
+    }
+
+    .card-icon { font-size: 2.4rem; margin-bottom: 12px; }
+
+    .card h3 { font-size: 1rem; font-weight: 700; }
+
+    .card p { font-size: 0.85rem; color: #6b7280; margin-top: 6px; }
+
+    /* DESTAQUES */
+    .highlights {
+      padding: 72px 40px;
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 44px;
+    }
+
+    .product-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: left;
+      transition: box-shadow 0.2s;
+    }
+
+    .product-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+
+    .product-img {
+      background: #f3f4f6;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+
+    .product-info { padding: 16px; }
+
+    .product-info h4 { font-size: 1rem; font-weight: 700; }
+
+    .product-info .price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #f59e0b;
+      margin: 8px 0;
+    }
+
+    .product-info .old-price {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+
+    .btn-add {
+      width: 100%;
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.2s;
+    }
+
+    .btn-add:hover { background: #374151; }
+
+    /* BANNER */
+    .banner {
+      background: #f59e0b;
+      color: #1a1a1a;
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .banner h2 { font-size: 2rem; font-weight: 900; margin-bottom: 12px; }
+
+    .banner p { font-size: 1.05rem; margin-bottom: 28px; }
+
+    .btn-dark {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .btn-dark:hover { background: #374151; }
+
+    /* FOOTER */
+    footer {
+      background: #1a1a1a;
+      color: #9ca3af;
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer .logo { font-size: 1.2rem; }
+
+    footer p { font-size: 0.85rem; }
+
+    footer .contact a {
+      color: #f59e0b;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2rem; }
+      nav ul { display: none; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">⚒ ConstrutorMax</div>
+    <ul>
+      <li><a href="#categorias">Categorias</a></li>
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li><a href="#contato" class="btn-nav">Orçamento</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Tudo para a sua <span>obra</span>,<br>em um só lugar.</h1>
+    <p>Materiais de qualidade, entrega rápida e os melhores preços para a sua construção.</p>
+    <a href="#produtos" class="btn-primary">Ver Produtos</a>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section class="categories" id="categorias">
+    <h2 class="section-title">O que você precisa?</h2>
+    <p class="section-sub">Encontre rápido por categoria</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🧱</div>
+        <h3>Alvenaria</h3>
+        <p>Tijolos, blocos e argamassa</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔩</div>
+        <h3>Ferragens</h3>
+        <p>Parafusos, pregos e fixações</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🪟</div>
+        <h3>Esquadrias</h3>
+        <p>Janelas, portas e vidros</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💡</div>
+        <h3>Elétrica</h3>
+        <p>Fios, tomadas e disjuntores</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚿</div>
+        <h3>Hidráulica</h3>
+        <p>Tubos, conexões e registros</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎨</div>
+        <h3>Pintura</h3>
+        <p>Tintas, massa e rolos</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTAQUES -->
+  <section class="highlights" id="produtos">
+    <h2 class="section-title">Produtos em Destaque</h2>
+    <p class="section-sub">Ofertas especiais desta semana</p>
+    <div class="products">
+      <div class="product-card">
+        <div class="product-img">🧱</div>
+        <div class="product-info">
+          <h4>Tijolo Cerâmico 6 Furos</h4>
+          <div class="old-price">R$ 0,85 / un</div>
+          <div class="price">R$ 0,65 / un</div>
+          <button class="btn-add">Solicitar Orçamento</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🪣</div>
+        <div class="product-info">
+          <h4>Argamassa AC-II 20kg</h4>
+          <div class="old-price">R$ 38,00</div>
+          <div class="price">R$ 29,90</div>
+          <button class="btn-add">Solicitar Orçamento</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🎨</div>
+        <div class="product-info">
+          <h4>Tinta Acrílica Branca 18L</h4>
+          <div class="old-price">R$ 219,00</div>
+          <div class="price">R$ 179,90</div>
+          <button class="btn-add">Solicitar Orçamento</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🔌</div>
+        <div class="product-info">
+          <h4>Cabo Elétrico 2,5mm 100m</h4>
+          <div class="old-price">R$ 345,00</div>
+          <div class="price">R$ 289,00</div>
+          <button class="btn-add">Solicitar Orçamento</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER CTA -->
+  <section class="banner">
+    <h2>Entrega em até 24h para sua obra!</h2>
+    <p>Peça agora e receba no dia seguinte. Frete grátis para compras acima de R$ 500.</p>
+    <a href="#contato" class="btn-dark">Falar com Vendedor</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contato">
+    <div class="logo">⚒ ConstrutorMax</div>
+    <p>© 2026 ConstrutorMax. Todos os direitos reservados.</p>
+    <div class="contact">
+      <a href="tel:+5511999999999">📞 (11) 99999-9999</a>
+      &nbsp;|&nbsp;
+      <a href="mailto:contato@construtormax.com.br">✉ contato@construtormax.com.br</a>
+    </div>
+  </footer>
+
+</body>
+</html>
